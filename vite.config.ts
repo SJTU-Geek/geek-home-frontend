@@ -30,6 +30,11 @@ export default defineConfig(({ mode }) => {
           target: backendTarget,
           changeOrigin: true,
         },
+        // 后端的媒体文件（网址导航的网站图标 / 首页截图），开发环境由 Django 直接服务
+        '/media/': {
+          target: backendTarget,
+          changeOrigin: true,
+        },
       },
     },
     base: '/',

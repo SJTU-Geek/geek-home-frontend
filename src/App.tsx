@@ -9,6 +9,7 @@ import NewsArticle from './pages/NewsArticle';
 import About from './pages/About';
 import WikiContrib from './pages/WikiContrib';
 import OpenApi from './pages/OpenApi';
+import Navigation from './pages/Navigation';
 
 export default function App() {
   const location = useLocation();
@@ -23,6 +24,7 @@ export default function App() {
       <main style={{ flex: 1 }}>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/navigation" element={<Navigation />} />
           <Route path="/products" element={<Products />} />
           <Route path="/products/wiki/contrib" element={<WikiContrib />} />
           <Route path="/open-api" element={<OpenApi />} />
