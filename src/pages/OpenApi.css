@@ -941,6 +941,10 @@
 }
 
 /* ---- 参数文档表（只读） ---- */
+.api-params {
+  overflow-x: auto;
+}
+
 .api-params__section + .api-params__section {
   margin-top: 18px;
 }
@@ -996,7 +1000,8 @@
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--color-text-mute);
-  word-break: break-all;
+  /* 仅在整词放不下时才断行；窄屏下不要把示例值拆成单字符 */
+  overflow-wrap: break-word;
 }
 
 .api-params__desc {
@@ -1244,9 +1249,10 @@
 
 /* ---- 响应式 ---- */
 @media (max-width: 960px) {
+  /* minmax(0, …)：列宽不被内容里最长的一行撑开，超宽内容在各自的滚动容器里滚动 */
   .open-api__layout,
   .open-api__layout--collapsed {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   /* 窄屏不用侧边栏：接口列表改为正文顶部的触发按钮 + 选择弹窗 */
