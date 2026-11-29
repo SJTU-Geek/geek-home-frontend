@@ -1101,6 +1101,147 @@
   margin-top: 4px;
 }
 
+/* ---- 窄屏接口选择：触发按钮 + 弹窗 ----
+   桌面端用侧边栏，触发按钮隐藏（见下方响应式） */
+.api-picker__trigger {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-line);
+  color: var(--color-white);
+  font-size: 14px;
+  text-align: left;
+  transition: border-color 0.2s ease;
+}
+
+.api-picker__trigger:hover,
+.api-picker__trigger[aria-expanded='true'] {
+  border-color: var(--color-red);
+}
+
+.api-picker__trigger-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.api-picker__trigger-hint {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-mute);
+  white-space: nowrap;
+}
+
+.api-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  animation: apiPickerFade 0.2s ease;
+}
+
+/* 底部弹出的面板 */
+.api-picker__dialog {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  max-height: 80dvh;
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-line);
+  border-bottom: none;
+  border-top: 2px solid var(--color-red);
+  box-shadow: var(--shadow-card);
+  animation: apiPickerRise 0.25s ease;
+}
+
+/* 弹窗容器自身获得焦点时不画焦点环，焦点环留给里面的按钮和链接 */
+.api-picker__dialog:focus {
+  outline: none;
+}
+
+.api-picker__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 18px 14px;
+  border-bottom: 1px dashed var(--color-line);
+}
+
+.api-picker__title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-white);
+}
+
+.api-picker__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.api-picker__group-title {
+  margin: 0 0 4px;
+  padding: 2px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--color-red);
+  text-transform: uppercase;
+}
+
+.api-picker__foot {
+  padding: 12px 18px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  border-top: 1px dashed var(--color-line);
+}
+
+.api-picker__foot .api-side__auth {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+@keyframes apiPickerFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes apiPickerRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .api-picker,
+  .api-picker__dialog {
+    animation: none;
+  }
+}
+
 /* ---- 响应式 ---- */
 @media (max-width: 960px) {
   .open-api__layout,
@@ -1108,39 +1249,14 @@
     grid-template-columns: 1fr;
   }
 
-  .open-api__side {
-    position: static;
-  }
-
+  /* 窄屏不用侧边栏：接口列表改为正文顶部的触发按钮 + 选择弹窗 */
+  .open-api__side,
   .open-api__side-reopen {
     display: none;
   }
 
-  .api-side {
-    flex-direction: row;
-    align-items: flex-start;
-    gap: 20px;
-    max-height: none;
-    overflow-x: auto;
-    padding-bottom: 12px;
-  }
-
-  /* 移动端侧栏是横条形态，折叠无意义且会因重开按钮隐藏而死锁 */
-  .api-side__toggle {
-    display: none;
-  }
-
-  .api-side__group {
-    flex: none;
-    min-width: 220px;
-  }
-
-  .api-side__auth {
-    margin-top: 0;
-    border-top: none;
-    padding-top: 4px;
-    flex-direction: column;
-    align-items: flex-start;
+  .api-picker__trigger {
+    display: flex;
   }
 
   /* 移动端浮窗改为全屏覆盖层 */

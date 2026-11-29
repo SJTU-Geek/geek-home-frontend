@@ -1,28 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   fetchOpenApiEndpoints,
   initialValues,
-  loginNextUrl,
-  logoutNextUrl,
   prettyJson,
-  type ApiAuth,
   type ApiEndpoint,
   type ApiGroup,
   type ParamValues,
 } from '../api/openApi';
 import { fetchAuthMe, popOAuthError, type Me } from '../api/wikiContrib';
 import CodeTabs, { copyToClipboard } from '../components/api/CodeTabs';
+import EndpointPickerModal, { AUTH_BADGE, AuthStatus, EndpointItem } from '../components/api/EndpointPicker';
 import ParamsTable from '../components/api/ParamsTable';
 import ResponseModelTree from '../components/api/ResponseModelTree';
 import TryPanel from '../components/api/TryPanel';
 import './OpenApi.css';
-
-const AUTH_BADGE: Record<ApiAuth, { label: string; cls: string }> = {
-  none: { label: '公开', cls: 'ok' },
-  session: { label: '需登录', cls: 'warn' },
-  api_key: { label: 'Api-Key', cls: 'mute' },
-};
 
 const SIDE_COLLAPSED_KEY = 'openapi:side-collapsed';
 const PANEL_OPEN_KEY = 'openapi:panel-open';
@@ -64,6 +56,9 @@ export default function OpenApi() {
   });
   const [foldedGroups, setFoldedGroups] = useState<Record<string, boolean>>({});
   const [pathCopied, setPathCopied] = useState(false);
+  // 窄屏下侧边栏隐藏，接口列表通过弹窗选择
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const pickerTriggerRef = useRef<HTMLButtonElement>(null);
   // 后端 OAuth 失败时 redirect 带 ?error=... 回本页，开屏消费掉并展示。
   // StrictMode 下 effect 双执行：用「已有值不覆盖」避免第二次 pop 的 null 清掉状态
   const [oauthError, setOauthError] = useState<string | null>(null);
@@ -134,7 +129,11 @@ export default function OpenApi() {
 
   const selectEndpoint = (slug: string) => {
     setSearchParams({ api: slug });
+    setPickerOpen(false);
   };
+
+  // 传给弹窗的 onClose 需要保持引用稳定，否则弹窗内的 effect 会在每次渲染时重跑
+  const closePicker = useCallback(() => setPickerOpen(false), []);
 
   const setValue = (key: string, value: string) => {
     if (!active) return;
@@ -275,19 +274,11 @@ export default function OpenApi() {
                           <ul className="api-side__list">
                             {g.endpoints.map((ep) => (
                               <li key={ep.slug}>
-                                <button
-                                  type="button"
-                                  className={`api-side__item ${ep.slug === active.slug ? 'is-active' : ''}`}
+                                <EndpointItem
+                                  endpoint={ep}
+                                  active={ep.slug === active.slug}
                                   onClick={() => selectEndpoint(ep.slug)}
-                                >
-                                  <span className={`api-method api-method--${ep.method.toLowerCase()}`}>
-                                    {ep.method}
-                                  </span>
-                                  <span className="api-side__item-name">{ep.name}</span>
-                                  {ep.auth !== 'none' && (
-                                    <span className="api-side__lock">{AUTH_BADGE[ep.auth].label}</span>
-                                  )}
-                                </button>
+                                />
                               </li>
                             ))}
                           </ul>
@@ -296,28 +287,28 @@ export default function OpenApi() {
                     );
                   })}
 
-                  <div className="api-side__auth">
-                    {authPhase === 'loading' && <span className="api-side__auth-note">…</span>}
-                    {authPhase === 'anon' && (
-                      <>
-                        <span className="api-side__auth-note api-side__auth-note--anon">○ 未登录</span>
-                        <a className="api-side__auth-link" href={loginNextUrl(active.slug)}>jAccount 登录</a>
-                      </>
-                    )}
-                    {authPhase === 'user' && (
-                      <>
-                        <span className="api-side__auth-note api-side__auth-note--user">
-                          ● 已登录为：{me?.display_name || me?.sjtu_account || '未知用户'}
-                        </span>
-                        <a className="api-side__auth-link" href={logoutNextUrl(active.slug)}>退出登录</a>
-                      </>
-                    )}
-                  </div>
+                  <AuthStatus authPhase={authPhase} me={me} slug={active.slug} />
                 </div>
               </aside>
 
               {/* —— 文档正文（纯展示） —— */}
               <div className="open-api__main">
+                {/* 窄屏专用：侧边栏隐藏后从这里打开接口选择弹窗 */}
+                <button
+                  type="button"
+                  className="api-picker__trigger"
+                  ref={pickerTriggerRef}
+                  aria-haspopup="dialog"
+                  aria-expanded={pickerOpen}
+                  onClick={() => setPickerOpen(true)}
+                >
+                  <span className={`api-method api-method--${active.method.toLowerCase()}`}>
+                    {active.method}
+                  </span>
+                  <span className="api-picker__trigger-name">{active.name}</span>
+                  <span className="api-picker__trigger-hint">切换接口 ▾</span>
+                </button>
+
                 <article className="api-card corner">
                   <header className="api-ep-head">
                     <div className="api-ep-head__pathline">
@@ -391,6 +382,18 @@ export default function OpenApi() {
           )}
         </div>
       </section>
+
+      {/* —— 窄屏接口选择弹窗 —— */}
+      {pickerOpen && groups && active && (
+        <EndpointPickerModal
+          groups={groups}
+          activeSlug={active.slug}
+          onSelect={selectEndpoint}
+          onClose={closePicker}
+          triggerRef={pickerTriggerRef}
+          footer={<AuthStatus authPhase={authPhase} me={me} slug={active.slug} />}
+        />
+      )}
 
       {/* —— 在线调试浮窗 —— */}
       {!error && active && activeTryable && panelOpen && (
