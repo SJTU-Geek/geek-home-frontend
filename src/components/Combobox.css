@@ -1,0 +1,159 @@
+/* =========================
+   COMBOBOX · 下拉单选
+   外观跟各页面的工具栏控件保持一致：深色底、1px 边框、mono 小字、红色强调
+   ========================= */
+
+.combobox {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.combobox__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  max-width: 260px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--color-white);
+  background: var(--color-bg-soft);
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.combobox__trigger:hover:not(:disabled) {
+  border-color: #3a423d;
+  background: #262c28;
+}
+
+.combobox__trigger:focus-visible,
+.combobox__trigger.is-open {
+  outline: none;
+  border-color: var(--color-red);
+  background: var(--color-bg);
+}
+
+.combobox__trigger:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.combobox__prefix {
+  color: var(--color-text-mute);
+}
+
+.combobox__value {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.combobox__badge {
+  flex: none;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: var(--color-text-mute);
+  border: 1px solid var(--color-line);
+}
+
+.combobox__arrow {
+  flex: none;
+  color: var(--color-text-mute);
+  transition: transform 0.2s ease;
+}
+
+.combobox__trigger.is-open .combobox__arrow {
+  transform: rotate(180deg);
+}
+
+/* ---------- 下拉列表 ---------- */
+.combobox__list {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 6px);
+  left: 0;
+  width: max-content;
+  min-width: 100%;
+  max-width: min(360px, calc(100vw - 40px));
+  max-height: 320px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: var(--color-bg);
+  border: 1px solid var(--color-line);
+  box-shadow: var(--shadow-card);
+  outline: none;
+  animation: comboboxIn 0.14s ease both;
+}
+
+.combobox__option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 10px 9px 26px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--color-text-dim);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.combobox__option::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.combobox__option.is-active {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-white);
+}
+
+/* 当前选中项：红字 + 左侧红点（和产品卡片的状态圆点是同一套画法） */
+.combobox__option.is-selected {
+  color: var(--color-red);
+}
+
+.combobox__option.is-selected::before {
+  background: var(--color-red);
+  box-shadow: 0 0 6px var(--color-red);
+}
+
+.combobox__option-label {
+  flex: 1;
+  min-width: 0;
+}
+
+.combobox__option-badge {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--color-text-mute);
+}
+
+@keyframes comboboxIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
