@@ -57,6 +57,9 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+  /* clip 同样裁掉横向溢出，但不会把 body 变成滚动容器，
+     页面里的 position: sticky（网址导航的吸顶工具栏）才能相对视口生效 */
+  overflow-x: clip;
 }
 
 #root {
