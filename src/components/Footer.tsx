@@ -1,5 +1,11 @@
+import { Link } from 'react-router-dom';
 import brandSvg from '../assets/brand.svg';
 import './Footer.css';
+
+/** 站内页面的入口（站内跳转，不开新标签） */
+const quickLinks = [
+  { name: '网址导航', to: '/navigation' },
+];
 
 const friends = [
   { name: '上海交通大学', url: 'https://www.sjtu.edu.cn/' },
@@ -21,6 +27,17 @@ export default function Footer() {
           </div>
 
           <div className="footer__links">
+            <span className="footer__links-title">常用链接</span>
+            <ul>
+              {quickLinks.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to}>{l.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer__links footer__links--end">
             <span className="footer__links-title">友情链接</span>
             <ul>
               {friends.map((f) => (

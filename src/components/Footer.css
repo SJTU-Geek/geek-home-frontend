@@ -21,8 +21,11 @@
 
 .footer__top {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 48px;
+  /* 品牌 | 常用链接 | 友情链接：三栏都按内容宽度，在整行上均匀分布，
+     品牌靠左、友情链接靠右，常用链接落在两者正中间 */
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
+  gap: 32px 48px;
   align-items: flex-start;
   padding-bottom: 40px;
   border-bottom: 1px dashed var(--color-line);
@@ -44,8 +47,12 @@
 }
 
 .footer__links {
-  justify-self: end;
   max-width: 100%;
+}
+
+/* 最右边一栏贴着右边缘 */
+.footer__links--end {
+  justify-self: end;
 }
 
 .footer__links-title {
@@ -65,6 +72,9 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px 18px;
+}
+
+.footer__links--end ul {
   justify-content: flex-end;
 }
 
@@ -99,15 +109,28 @@
   color: var(--color-red);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1040px) {
+  /* 放不下三栏：品牌独占一行，两个链接栏并排 */
+  .footer__top {
+    grid-template-columns: 1fr max-content;
+  }
+  .footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 手机上竖着排，都靠左 */
   .footer__top {
     grid-template-columns: 1fr;
-    gap: 32px;
   }
-  .footer__links {
+  .footer__brand {
+    grid-column: auto;
+  }
+  .footer__links--end {
     justify-self: start;
   }
-  .footer__links ul {
+  .footer__links--end ul {
     justify-content: flex-start;
   }
 }
