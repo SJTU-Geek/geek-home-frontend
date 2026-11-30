@@ -31,10 +31,11 @@ const timeline = [
   },
 ];
 
+/* 核心目标的分类色走全局 token：浅色主题下这些亮色会自动换成压深的版本 */
 const goalGroups = [
   {
     tag: '赋能类',
-    color: '#c9151e',
+    color: 'var(--color-red)',
     items: [
       {
         no: '01',
@@ -50,7 +51,7 @@ const goalGroups = [
   },
   {
     tag: '研究类',
-    color: '#43d9c1',
+    color: 'var(--color-teal)',
     items: [
       {
         no: '03',
@@ -61,7 +62,7 @@ const goalGroups = [
   },
   {
     tag: '科普类',
-    color: '#ffc043',
+    color: 'var(--color-amber)',
     items: [
       {
         no: '04',
@@ -77,7 +78,7 @@ const goalGroups = [
   },
   {
     tag: '延续类',
-    color: '#7aa6ff',
+    color: 'var(--color-blue)',
     items: [
       {
         no: '06',
@@ -88,7 +89,7 @@ const goalGroups = [
   },
   {
     tag: '创新类',
-    color: '#c8324a',
+    color: 'var(--color-rose)',
     items: [
       {
         no: '07',

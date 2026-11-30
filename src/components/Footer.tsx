@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import brandSvg from '../assets/brand.svg';
+import Brand from './Brand';
 import './Footer.css';
 
 /** 站内页面的入口（站内跳转，不开新标签） */
@@ -20,7 +20,7 @@ export default function Footer() {
       <div className="footer__inner container">
         <div className="footer__top">
           <div className="footer__brand">
-            <img src={brandSvg} alt="思源极客协会" />
+            <Brand />
             <p>
               来自学生 · 立足学生 · 服务学生 · 引领学生
             </p>

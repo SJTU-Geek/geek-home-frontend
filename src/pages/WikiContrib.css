@@ -17,8 +17,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(
@@ -54,7 +54,7 @@
 }
 
 .wiki-contrib__crumbs .is-current {
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .wiki-contrib__title {
@@ -120,7 +120,7 @@
 .wiki-card__title {
   margin: 0;
   font-size: 22px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -180,7 +180,7 @@
 
 .wiki-grid dd {
   margin: 0;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 /* ---- 绑定行 ---- */
@@ -206,7 +206,7 @@
 .wiki-bind__name {
   margin: 0 0 4px;
   font-size: 17px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 600;
 }
 
@@ -243,13 +243,13 @@
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  background: rgba(201, 21, 30, 0.08);
+  background: var(--color-red-soft);
   border: 1px solid var(--color-red);
   margin-bottom: 20px;
 }
 
 .wiki-banner--error {
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .wiki-banner__label {
@@ -296,15 +296,15 @@
 }
 
 .wiki-badge--ok {
-  color: #43d9c1;
-  border-color: #43d9c1;
-  background: rgba(67, 217, 193, 0.08);
+  color: var(--color-teal);
+  border-color: var(--color-teal);
+  background: color-mix(in srgb, var(--color-teal) 10%, transparent);
 }
 
 .wiki-badge--warn {
-  color: #ffc043;
-  border-color: #ffc043;
-  background: rgba(255, 192, 67, 0.08);
+  color: var(--color-amber);
+  border-color: var(--color-amber);
+  background: color-mix(in srgb, var(--color-amber) 10%, transparent);
 }
 
 /* ---- 按钮 ---- */
@@ -343,9 +343,9 @@
 }
 
 .wiki-btn--ghost:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-red);
-  background: rgba(201, 21, 30, 0.1);
+  background: var(--color-red-soft);
 }
 
 /* ---- 大分数 ---- */
@@ -355,7 +355,7 @@
   gap: 6px;
   padding: 8px 16px;
   border: 1px solid var(--color-red);
-  background: rgba(201, 21, 30, 0.08);
+  background: var(--color-red-soft);
   box-shadow: var(--shadow-glow-red);
 }
 
@@ -363,7 +363,7 @@
   font-family: var(--font-mono);
   font-size: 40px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
   line-height: 1;
   letter-spacing: 0.02em;
 }
@@ -418,7 +418,7 @@
 }
 
 .wiki-table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--color-hover);
 }
 
 .wiki-table .col-date {
@@ -434,7 +434,7 @@
   width: 90px;
   font-family: var(--font-mono);
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .wiki-table__empty {

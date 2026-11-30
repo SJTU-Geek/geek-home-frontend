@@ -17,8 +17,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(
@@ -49,7 +49,7 @@
 }
 
 .products__desc .accent {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-bottom: 1px dashed var(--color-red);
   padding: 0 2px;
 }
@@ -89,9 +89,9 @@
 }
 
 .filter-chip:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-line);
-  background: #262c28;
+  background: var(--color-bg-hover);
 }
 
 .filter-chip.is-active {
@@ -147,7 +147,7 @@
   background: linear-gradient(
     90deg,
     var(--color-line) 25%,
-    #343c37 50%,
+    var(--skeleton-hi) 50%,
     var(--color-line) 75%
   );
   background-size: 200% 100%;
@@ -185,13 +185,13 @@
 .product-card:hover {
   transform: translateY(-3px);
   border-color: var(--accent, var(--color-red));
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-lift);
 }
 
 .product-card.is-open {
   transform: none;
   border-color: var(--accent, var(--color-red));
-  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-lift);
 }
 
 .product-card__head {
@@ -259,12 +259,12 @@
   background:
     radial-gradient(
       circle at 50% 50%,
-      color-mix(in srgb, var(--accent, #c9151e) 35%, transparent) 0%,
+      color-mix(in srgb, var(--accent, var(--color-red)) 35%, transparent) 0%,
       transparent 70%
     ),
     repeating-linear-gradient(
       45deg,
-      rgba(255, 255, 255, 0.02) 0 12px,
+      var(--color-inset) 0 12px,
       transparent 12px 24px
     );
 }
@@ -273,7 +273,7 @@
   font-family: var(--font-mono);
   font-size: 80px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.15);
+  color: var(--color-watermark-strong);
   line-height: 1;
 }
 
@@ -303,7 +303,7 @@
 .product-card__name {
   margin: 0;
   font-size: 19px;
-  color: var(--color-white);
+  color: var(--color-fg);
   line-height: 1.4;
 }
 
@@ -388,7 +388,7 @@
 
 .product-card__feat-title {
   font-size: 13px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 600;
 }
 
@@ -408,7 +408,7 @@
   padding: 16px 20px;
   background: color-mix(in srgb, var(--accent, var(--color-red)) 12%, transparent);
   border: 1px solid var(--accent, var(--color-red));
-  color: var(--color-white);
+  color: var(--color-fg);
   text-decoration: none;
   position: relative;
   transition: background 0.2s ease, transform 0.2s ease,
@@ -496,9 +496,9 @@
 }
 
 .product-card__toggle:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--accent, var(--color-red));
-  background: color-mix(in srgb, var(--accent, #c9151e) 10%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--color-red)) 10%, transparent);
 }
 
 .product-card__visit {
@@ -511,7 +511,7 @@
   color: var(--accent, var(--color-red));
   padding: 8px 12px;
   border: 1px solid var(--accent, var(--color-red));
-  background: color-mix(in srgb, var(--accent, #c9151e) 8%, transparent);
+  background: color-mix(in srgb, var(--accent, var(--color-red)) 8%, transparent);
   transition: color 0.2s ease, background 0.2s ease;
 }
 
@@ -663,7 +663,7 @@
 
 .gantt__group-name {
   font-size: 14px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 600;
   letter-spacing: 0.02em;
 }
@@ -685,7 +685,7 @@
 }
 
 .gantt__row + .gantt__row {
-  border-top: 1px dashed rgba(255, 255, 255, 0.04);
+  border-top: 1px dashed var(--color-grid);
 }
 
 .gantt__task-title {
@@ -706,7 +706,7 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--color-grid);
   pointer-events: none;
 }
 
@@ -767,7 +767,7 @@
 .gantt__legend-swatch {
   width: 14px;
   height: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--color-watermark-strong);
 }
 
 @media (max-width: 720px) {

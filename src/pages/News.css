@@ -16,8 +16,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(
@@ -98,7 +98,7 @@
 .news-card:hover {
   transform: translateY(-4px);
   border-color: var(--color-red);
-  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-lift);
 }
 
 .news-card__cover {
@@ -129,12 +129,12 @@
   background:
     radial-gradient(
       circle at 50% 50%,
-      rgba(201, 21, 30, 0.32) 0%,
+      rgb(var(--rgb-red) / 0.32) 0%,
       transparent 70%
     ),
     repeating-linear-gradient(
       45deg,
-      rgba(255, 255, 255, 0.02) 0 12px,
+      var(--color-inset) 0 12px,
       transparent 12px 24px
     );
 }
@@ -144,7 +144,7 @@
   font-size: 32px;
   font-weight: 700;
   letter-spacing: 0.3em;
-  color: rgba(255, 255, 255, 0.15);
+  color: var(--color-watermark-strong);
 }
 
 .news-card__date {
@@ -155,8 +155,9 @@
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
+  /* 压在封面图上的日期：深色遮罩 + 白字，两个主题都这样才读得清 */
   color: var(--color-white);
-  background: rgba(20, 23, 21, 0.78);
+  background: var(--color-scrim);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   border: 1px solid var(--color-line);
@@ -174,7 +175,7 @@
   margin: 0;
   font-size: 20px;
   line-height: 1.4;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -241,6 +242,6 @@
 }
 
 .news-card:hover .news-card__more {
-  color: var(--color-white);
+  color: var(--color-fg);
   gap: 10px;
 }

@@ -20,7 +20,7 @@
 .article-body h4,
 .article-body h5,
 .article-body h6 {
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
   line-height: 1.35;
   letter-spacing: 0.01em;
@@ -70,7 +70,7 @@
 
 .article-body strong,
 .article-body b {
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
 }
 
@@ -144,7 +144,7 @@
 .article-body pre {
   margin: 0;
   padding: 18px 20px;
-  background: #0d100e;
+  background: var(--color-bg-deep);
   border: 1px solid var(--color-line);
   overflow-x: auto;
   font-family: var(--font-mono);
@@ -177,7 +177,7 @@
 
 .article-body th {
   background: var(--color-bg-soft);
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 600;
   font-family: var(--font-mono);
   font-size: 13px;

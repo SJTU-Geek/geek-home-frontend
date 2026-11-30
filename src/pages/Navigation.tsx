@@ -218,10 +218,11 @@ function EyeIcon() {
 
 /* ---------- 网站图标 ---------- */
 
-/** 取自站内各处用过的强调色，按 slug 哈希取一个，让首字母占位块有区分度又不跳出配色 */
+/** 取自站内各处用过的强调色 token，按 slug 哈希取一个，让首字母占位块有区分度又不跳出配色。
+    浅色主题下这些 token 会自动换成压深的版本 */
 const TINTS = [
-  '#c9151e', '#43d9c1', '#ffc043', '#7aa6ff', '#c8324a',
-  '#0fa382', '#d99543', '#7d6cc7', '#3d6cb0', '#e07b59',
+  'var(--color-red)', 'var(--color-teal)', 'var(--color-amber)', 'var(--color-blue)',
+  'var(--color-rose)', 'var(--color-violet)', 'var(--color-coral)',
 ];
 
 function monogram(site: NavSite): string {

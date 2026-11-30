@@ -17,8 +17,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 30% 40%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(
@@ -54,7 +54,7 @@
 }
 
 .open-api__crumbs .is-current {
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .open-api__title {
@@ -89,7 +89,7 @@
   color: var(--color-text-dim);
   border: 1px solid var(--color-line);
   padding: 6px 14px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--color-inset);
 }
 
 .open-api__stat b {
@@ -104,7 +104,7 @@
   align-items: center;
   gap: 12px;
   padding: 14px 16px;
-  background: rgba(201, 21, 30, 0.08);
+  background: var(--color-red-soft);
   border: 1px solid var(--color-red);
   margin-bottom: 20px;
 }
@@ -228,7 +228,7 @@
 }
 
 .api-side__group-title:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .api-side__group-arrow {
@@ -272,12 +272,12 @@
 }
 
 .api-side__item:hover {
-  color: var(--color-white);
-  background: rgba(255, 255, 255, 0.03);
+  color: var(--color-fg);
+  background: var(--color-hover);
 }
 
 .api-side__item.is-active {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-red);
   background: var(--color-red-soft);
 }
@@ -295,8 +295,8 @@
   font-family: var(--font-mono);
   font-size: 10px;
   letter-spacing: 0.08em;
-  color: #ffc043;
-  border: 1px solid #ffc04344;
+  color: var(--color-amber);
+  border: 1px solid color-mix(in srgb, var(--color-amber) 27%, transparent);
   padding: 1px 5px;
 }
 
@@ -318,7 +318,7 @@
 }
 
 .api-side__auth-note--user {
-  color: #43d9c1;
+  color: var(--color-teal);
 }
 
 .api-side__auth-link {
@@ -351,11 +351,11 @@
   padding: 4px 12px;
 }
 
-.api-method--get { color: #43d9c1; border-color: #43d9c1; background: rgba(67, 217, 193, 0.08); }
-.api-method--post { color: #7aa6ff; border-color: #7aa6ff; background: rgba(122, 166, 255, 0.08); }
-.api-method--put { color: #ffc043; border-color: #ffc043; background: rgba(255, 192, 67, 0.08); }
-.api-method--patch { color: #b48cff; border-color: #b48cff; background: rgba(180, 140, 255, 0.08); }
-.api-method--delete { color: #ff5c5c; border-color: #ff5c5c; background: rgba(255, 92, 92, 0.08); }
+.api-method--get { color: var(--color-teal); border-color: var(--color-teal); background: color-mix(in srgb, var(--color-teal) 10%, transparent); }
+.api-method--post { color: var(--color-blue); border-color: var(--color-blue); background: color-mix(in srgb, var(--color-blue) 10%, transparent); }
+.api-method--put { color: var(--color-amber); border-color: var(--color-amber); background: color-mix(in srgb, var(--color-amber) 10%, transparent); }
+.api-method--patch { color: var(--color-violet); border-color: var(--color-violet); background: color-mix(in srgb, var(--color-violet) 10%, transparent); }
+.api-method--delete { color: var(--color-coral); border-color: var(--color-coral); background: color-mix(in srgb, var(--color-coral) 10%, transparent); }
 
 /* ---- 卡片 ---- */
 .api-card {
@@ -385,7 +385,7 @@
 .api-card__title {
   margin: -6px 0 0;
   font-size: 21px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -418,7 +418,7 @@
 .api-ep-head__path {
   font-family: var(--font-mono);
   font-size: 15px;
-  color: var(--color-white);
+  color: var(--color-fg);
   background: var(--color-bg);
   border: 1px solid var(--color-line);
   padding: 6px 12px;
@@ -450,7 +450,7 @@
 .api-ep-head__title {
   margin: 0;
   font-size: 24px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
 }
 
@@ -471,21 +471,21 @@
 }
 
 .api-badge--ok {
-  color: #43d9c1;
-  border-color: #43d9c1;
-  background: rgba(67, 217, 193, 0.08);
+  color: var(--color-teal);
+  border-color: var(--color-teal);
+  background: color-mix(in srgb, var(--color-teal) 10%, transparent);
 }
 
 .api-badge--warn {
-  color: #ffc043;
-  border-color: #ffc043;
-  background: rgba(255, 192, 67, 0.08);
+  color: var(--color-amber);
+  border-color: var(--color-amber);
+  background: color-mix(in srgb, var(--color-amber) 10%, transparent);
 }
 
 .api-badge--mute {
   color: var(--color-text-mute);
   border-color: var(--color-line);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--color-inset);
 }
 
 /* ---- 参数表单（文档 + 调试二合一） ---- */
@@ -534,7 +534,7 @@
   font-family: var(--font-mono);
   font-size: 14px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .api-form__required {
@@ -571,7 +571,7 @@
   width: 100%;
   background: var(--color-bg);
   border: 1px solid var(--color-line);
-  color: var(--color-white);
+  color: var(--color-fg);
   font-family: var(--font-mono);
   font-size: 13px;
   padding: 9px 12px;
@@ -621,15 +621,15 @@
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .api-tree__type {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.06em;
-  color: #43d9c1;
-  border: 1px solid rgba(67, 217, 193, 0.4);
+  color: var(--color-teal);
+  border: 1px solid color-mix(in srgb, var(--color-teal) 40%, transparent);
   padding: 1px 6px;
 }
 
@@ -677,12 +677,12 @@
 }
 
 .api-code__tab:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-text-mute);
 }
 
 .api-code__tab.is-active {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-red);
   background: var(--color-red-soft);
 }
@@ -736,7 +736,7 @@
 }
 
 .api-try__errors {
-  background: rgba(201, 21, 30, 0.08);
+  background: var(--color-red-soft);
   border: 1px solid var(--color-red);
   padding: 12px 16px;
 }
@@ -771,9 +771,9 @@
 }
 
 .api-status--ok {
-  color: #43d9c1;
-  border-color: #43d9c1;
-  background: rgba(67, 217, 193, 0.08);
+  color: var(--color-teal);
+  border-color: var(--color-teal);
+  background: color-mix(in srgb, var(--color-teal) 10%, transparent);
 }
 
 .api-status--bad {
@@ -813,8 +813,8 @@
   gap: 16px;
   flex-wrap: wrap;
   padding: 14px 16px;
-  background: rgba(255, 192, 67, 0.06);
-  border: 1px solid #ffc04366;
+  background: color-mix(in srgb, var(--color-amber) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-amber) 40%, transparent);
 }
 
 .api-login-cta__main {
@@ -826,7 +826,7 @@
 
 .api-login-cta__main b {
   font-size: 14px;
-  color: #ffc043;
+  color: var(--color-amber);
 }
 
 .api-login-cta__main span {
@@ -936,7 +936,7 @@
 }
 
 .open-api__side-reopen:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-red);
 }
 
@@ -980,14 +980,14 @@
 }
 
 .api-params__table tbody tr:hover {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--color-hover);
 }
 
 .api-params__name {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
   white-space: nowrap;
 }
 
@@ -1031,7 +1031,7 @@
   flex-direction: column;
   gap: 14px;
   padding: 20px;
-  background: rgba(29, 33, 28, 0.96);
+  background: var(--color-glass-strong);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--color-line);
@@ -1063,7 +1063,7 @@
   margin: -4px 0 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .api-panel__close {
@@ -1098,7 +1098,7 @@
 .api-panel__target code {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--color-white);
+  color: var(--color-fg);
   word-break: break-all;
 }
 
@@ -1117,7 +1117,7 @@
   padding: 12px 14px;
   background: var(--color-bg-soft);
   border: 1px solid var(--color-line);
-  color: var(--color-white);
+  color: var(--color-fg);
   font-size: 14px;
   text-align: left;
   transition: border-color 0.2s ease;
@@ -1151,7 +1151,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--color-backdrop);
   animation: apiPickerFade 0.2s ease;
 }
 
@@ -1189,7 +1189,7 @@
   margin: 0;
   font-size: 18px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .api-picker__body {

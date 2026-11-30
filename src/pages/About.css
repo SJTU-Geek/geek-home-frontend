@@ -12,8 +12,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 70%);
@@ -86,7 +86,7 @@
   font-size: 18px;
   letter-spacing: 0.08em;
   margin: 0 0 20px;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .about__guidance-title .accent {
@@ -122,7 +122,7 @@
 
 .about__guidance-name {
   font-size: 15px;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .about__motto {
@@ -140,7 +140,7 @@
 }
 
 .about__motto .accent {
-  color: var(--color-white);
+  color: var(--color-fg);
   position: relative;
 }
 

@@ -1,0 +1,46 @@
+/* 尺寸和 .nav__toggle 一致：40px 的方形、1px 硬边框、直角 */
+.theme-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 12px;
+  color: var(--color-text-dim);
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 0;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--color-fg);
+  border-color: var(--color-red);
+}
+
+.theme-toggle__icon {
+  position: absolute;
+  transition: transform 0.35s ease, opacity 0.25s ease;
+}
+
+/* 深色主题下显示太阳（点一下去浅色），浅色下显示月亮 */
+.theme-toggle__icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.5);
+}
+
+.theme-toggle__icon--moon {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle.is-dark .theme-toggle__icon--sun {
+  opacity: 1;
+  transform: rotate(0) scale(1);
+}
+
+.theme-toggle.is-dark .theme-toggle__icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.5);
+}

@@ -6,11 +6,12 @@ import { schedules } from '../data/schedule';
 import './Products.css';
 
 const STATUS_ORDER: ProductStatus[] = ['已发布', '测试中', '开发中', '策划中'];
+/* 用全局 token 而不是写死的色值：浅色主题下会换成压深一档的版本 */
 const STATUS_TINT: Record<ProductStatus, string> = {
-  已发布: '#43d9c1',
-  测试中: '#ffc043',
-  开发中: '#7aa6ff',
-  策划中: '#c9151e',
+  已发布: 'var(--color-teal)',
+  测试中: 'var(--color-amber)',
+  开发中: 'var(--color-blue)',
+  策划中: 'var(--color-red)',
 };
 
 type Filter = ProductStatus | 'all';
@@ -78,7 +79,7 @@ export default function Products() {
               active={filter === 'all'}
               label="全部"
               count={counts.all}
-              tint="#ffffff"
+              tint="var(--color-fg)"
               onClick={() => setFilter('all')}
             />
             {STATUS_ORDER.map((s) => (

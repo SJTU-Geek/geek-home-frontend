@@ -1,6 +1,6 @@
 /* =========================
    COMBOBOX · 下拉单选
-   外观跟各页面的工具栏控件保持一致：深色底、1px 边框、mono 小字、红色强调
+   外观跟各页面的工具栏控件保持一致：卡片底、1px 边框、mono 小字、红色强调
    ========================= */
 
 .combobox {
@@ -20,7 +20,7 @@
   font-size: 12px;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  color: var(--color-white);
+  color: var(--color-fg);
   background: var(--color-bg-soft);
   border: 1px solid var(--color-line);
   border-radius: 0;
@@ -29,8 +29,8 @@
 }
 
 .combobox__trigger:hover:not(:disabled) {
-  border-color: #3a423d;
-  background: #262c28;
+  border-color: var(--color-line-strong);
+  background: var(--color-bg-hover);
 }
 
 .combobox__trigger:focus-visible,
@@ -120,8 +120,8 @@
 }
 
 .combobox__option.is-active {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--color-white);
+  background: var(--color-hover);
+  color: var(--color-fg);
 }
 
 /* 当前选中项：红字 + 左侧红点（和产品卡片的状态圆点是同一套画法） */

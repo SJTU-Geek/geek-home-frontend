@@ -56,7 +56,7 @@ export default function News() {
                   type="button"
                   className={`filter-chip ${tag === t ? 'is-active' : ''}`}
                   onClick={() => setTag(t)}
-                  style={{ '--tint': '#c9151e' } as React.CSSProperties}
+                  style={{ '--tint': 'var(--color-red)' } as React.CSSProperties}
                 >
                   <span className="filter-chip__label">
                     {t === 'all' ? '全部' : t}

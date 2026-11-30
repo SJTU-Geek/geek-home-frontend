@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import brandSvg from '../assets/brand.svg';
+import Brand from './Brand';
+import ThemeToggle from './ThemeToggle';
 import './NavBar.css';
 
 const links = [
@@ -25,17 +26,8 @@ export default function NavBar() {
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="nav__inner container">
         <NavLink to="/" className="nav__brand" onClick={() => setOpen(false)}>
-          <img src={brandSvg} alt="思源极客协会" />
+          <Brand />
         </NavLink>
-
-        <button
-          className={`nav__toggle ${open ? 'is-open' : ''}`}
-          aria-label="导航菜单"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          <span /><span /><span />
-        </button>
 
         <nav className={`nav__menu ${open ? 'is-open' : ''}`}>
           {links.map((l, i) => (
@@ -54,6 +46,18 @@ export default function NavBar() {
             </NavLink>
           ))}
         </nav>
+
+        <div className="nav__actions">
+          <ThemeToggle />
+          <button
+            className={`nav__toggle ${open ? 'is-open' : ''}`}
+            aria-label="导航菜单"
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span /><span /><span />
+          </button>
+        </div>
       </div>
     </header>
   );

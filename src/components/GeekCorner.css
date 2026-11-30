@@ -6,13 +6,16 @@
   pointer-events: none;
   z-index: 0;
   opacity: 0.8;
+  /* 深色下白色笔画用 screen 提亮；浅色下笔画已是近黑，正常混合即可 */
   mix-blend-mode: screen;
   animation: cornerFloat 8s ease-in-out infinite alternate;
 }
 
-.geek-corner img {
+/* 笔画和斜线是 currentColor：跟随主题的前景色 */
+.geek-corner svg {
   width: 100%;
   height: auto;
+  color: var(--color-fg);
 }
 
 @keyframes cornerFloat {
@@ -29,4 +32,10 @@
     width: 60vw;
     opacity: 0.55;
   }
+}
+
+/* 浅色下笔画是近黑色，直接实心画，不透明也不混合 */
+:root[data-theme='light'] .geek-corner {
+  mix-blend-mode: normal;
+  opacity: 1;
 }

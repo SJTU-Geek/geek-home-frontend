@@ -8,12 +8,34 @@
 
 /* ---------- HERO ---------- */
 .hero {
+  /* 按主题变的 hero 局部值：背景图浓度、叠层、装饰图处理、标题辉光 */
+  --hero-bg-opacity: 0.55;
+  --hero-bg-filter: none;
+  --hero-overlay:
+    radial-gradient(ellipse at 30% 30%, rgba(201, 21, 30, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(67, 217, 193, 0.1) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(20, 23, 21, 0.55) 0%, rgba(20, 23, 21, 0.85) 100%);
+  --hero-deco-filter: contrast(1.1) saturate(0.8);
+  --hero-title-glow: 0 0 36px rgba(201, 21, 30, 0.25);
   position: relative;
   min-height: 100vh;
   padding-top: var(--nav-h);
   overflow: hidden;
   display: flex;
   align-items: center;
+}
+
+/* 浅色下背景图（深底青线的网络图）取反：深底变浅、青线变红，正好是"纸白 + 红线"；
+   点阵 Logo 同样反相成深色点，配合 multiply 融进纸白底 */
+:root[data-theme='light'] .hero {
+  --hero-bg-opacity: 0.32;
+  --hero-bg-filter: invert(1) saturate(1.1);
+  --hero-overlay:
+    radial-gradient(ellipse at 30% 30%, rgba(201, 21, 30, 0.08) 0%, transparent 55%),
+    radial-gradient(ellipse at 80% 70%, rgba(11, 133, 114, 0.07) 0%, transparent 55%),
+    linear-gradient(180deg, rgba(246, 247, 245, 0.35) 0%, rgba(246, 247, 245, 0.92) 100%);
+  --hero-deco-filter: invert(1) contrast(1.1);
+  --hero-title-glow: 0 0 36px rgba(201, 21, 30, 0.16);
 }
 
 .hero__bg,
@@ -29,7 +51,8 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  opacity: 0.55;
+  opacity: var(--hero-bg-opacity);
+  filter: var(--hero-bg-filter);
   animation: heroBgPan 24s ease-in-out infinite alternate;
 }
 
@@ -39,10 +62,7 @@
 }
 
 .hero__bg-overlay {
-  background:
-    radial-gradient(ellipse at 30% 30%, rgba(201, 21, 30, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse at 80% 70%, rgba(67, 217, 193, 0.10) 0%, transparent 55%),
-    linear-gradient(180deg, rgba(20, 23, 21, 0.55) 0%, rgba(20, 23, 21, 0.85) 100%);
+  background: var(--hero-overlay);
 }
 
 .hero__canvas {
@@ -55,8 +75,8 @@
   background:
     repeating-linear-gradient(
       0deg,
-      rgba(255, 255, 255, 0.025) 0px,
-      rgba(255, 255, 255, 0.025) 1px,
+      rgb(var(--rgb-fg) / 0.025) 0px,
+      rgb(var(--rgb-fg) / 0.025) 1px,
       transparent 1px,
       transparent 3px
     );
@@ -70,8 +90,8 @@
   top: 18%;
   width: clamp(280px, 36vw, 540px);
   opacity: 0.42;
-  mix-blend-mode: screen;
-  filter: contrast(1.1) saturate(0.8);
+  mix-blend-mode: var(--blend-deco);
+  filter: var(--hero-deco-filter);
   pointer-events: none;
   animation: heroDot 14s ease-in-out infinite alternate;
 }
@@ -99,7 +119,7 @@
   letter-spacing: 0.08em;
   padding: 8px 14px;
   border: 1px solid var(--color-line);
-  background: rgba(0, 0, 0, 0.35);
+  background: var(--color-pill);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   margin-bottom: 28px;
@@ -139,7 +159,7 @@
 
 .hero__title-zh {
   font-size: clamp(48px, 8vw, 110px);
-  text-shadow: 0 0 36px rgba(201, 21, 30, 0.25);
+  text-shadow: var(--hero-title-glow);
   animation: fadeUp 0.9s ease both;
   animation-delay: 0.1s;
 }
@@ -194,8 +214,8 @@
   font-size: 14px;
   letter-spacing: 0.08em;
   background: transparent;
-  border: 1px solid var(--color-white);
-  color: var(--color-white);
+  border: 1px solid var(--color-fg);
+  color: var(--color-fg);
   cursor: pointer;
   transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
     box-shadow 0.2s ease, transform 0.2s ease;
@@ -215,9 +235,9 @@
 }
 
 .btn--ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--color-hover-strong);
   border-color: var(--color-red);
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .hero__stats {
@@ -246,7 +266,7 @@
 .hero__stat-v {
   font-family: var(--font-mono);
   font-size: 18px;
-  color: var(--color-white);
+  color: var(--color-fg);
   letter-spacing: 0.06em;
 }
 
@@ -295,7 +315,7 @@
 }
 
 .intro__lead strong {
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 600;
 }
 
@@ -359,7 +379,7 @@
   font-size: 16px;
   line-height: 1.8;
   letter-spacing: 0.1em;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 /* ---------- timeline ---------- */
@@ -429,7 +449,7 @@
 .timeline__title {
   margin: 6px 0 8px;
   font-size: 22px;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .timeline__desc {
@@ -459,7 +479,7 @@
 .goal-card:hover {
   transform: translateY(-4px);
   border-color: var(--color-red);
-  background: #262c28;
+  background: var(--color-bg-hover);
 }
 
 .goal-card__tag {
@@ -478,13 +498,13 @@
   font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.06);
+  color: var(--color-watermark);
 }
 
 .goal-card__title {
   font-size: 18px;
   margin: 0;
-  color: var(--color-white);
+  color: var(--color-fg);
   line-height: 1.5;
 }
 
@@ -510,7 +530,7 @@
   border: 1px solid var(--color-red);
   padding: 8px 16px;
   letter-spacing: 0.16em;
-  background: rgba(201, 21, 30, 0.06);
+  background: var(--color-red-soft);
 }
 
 .org__chairs-line {
@@ -554,7 +574,7 @@
 .org-card__name {
   font-size: 22px;
   font-weight: 700;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .org-card__type {
@@ -623,7 +643,7 @@
 .rd__step-name {
   font-family: var(--font-sans);
   font-size: 15px;
-  color: var(--color-white);
+  color: var(--color-fg);
   padding: 8px 14px;
   border: 1px solid var(--color-line);
   background: var(--color-bg);
@@ -648,7 +668,7 @@
 .rd__sub-title {
   font-size: clamp(22px, 2.4vw, 28px);
   margin: 0 0 32px;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .rd__projects {
@@ -676,7 +696,7 @@
 .proj-card:hover {
   transform: translateY(-6px);
   border-color: var(--accent, var(--color-red));
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-lift);
 }
 
 .proj-card__status {
@@ -691,7 +711,7 @@
 .proj-card__name {
   margin: 16px 0 4px;
   font-size: 20px;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 .proj-card__sub {
@@ -872,8 +892,8 @@
 .join-benefit:hover {
   transform: translateY(-4px);
   border-color: var(--color-red);
-  background: #262c28;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  background: var(--color-bg-hover);
+  box-shadow: var(--shadow-lift);
 }
 
 .join-benefit__no {
@@ -883,7 +903,7 @@
   font-family: var(--font-mono);
   font-size: 28px;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.07);
+  color: var(--color-watermark);
   transition: color 0.3s ease;
 }
 
@@ -894,7 +914,7 @@
 .join-benefit__title {
   margin: 0;
   font-size: 18px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
   line-height: 1.4;
 }
@@ -930,7 +950,7 @@
 .join-link:hover {
   transform: translateY(-4px);
   border-color: var(--color-red);
-  box-shadow: var(--shadow-glow-red), 0 12px 32px rgba(0, 0, 0, 0.55);
+  box-shadow: var(--shadow-glow-red), var(--shadow-lift);
 }
 
 .join-link__head {
@@ -951,13 +971,14 @@
 .join-link__title {
   margin: 0;
   font-size: 18px;
-  color: var(--color-white);
+  color: var(--color-fg);
   font-weight: 700;
   letter-spacing: 0.02em;
 }
 
 .join-link__qr {
   position: relative;
+  /* 二维码要白底黑码才好扫，不随主题变 */
   background: var(--color-white);
   padding: 10px;
   border: 1px solid var(--color-line);
@@ -1024,7 +1045,7 @@
   color: var(--color-red);
   padding: 6px 14px;
   border: 1px solid var(--color-red);
-  background: rgba(201, 21, 30, 0.06);
+  background: var(--color-red-soft);
   transition: background 0.2s ease, color 0.2s ease;
 }
 

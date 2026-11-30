@@ -1,9 +1,24 @@
 import { useEffect, useRef } from 'react';
+import { subscribeTheme } from '../theme';
+
+/**
+ * 从 CSS 变量里取粒子的两种颜色（"r g b" 形式），随主题变化。
+ * canvas 不走 CSS 级联，只能这样把 global.css 的 token 读出来。
+ */
+function readPalette() {
+  const style = getComputedStyle(document.documentElement);
+  const read = (name: string, fallback: string) =>
+    style.getPropertyValue(name).trim() || fallback;
+  return {
+    ink: read('--rgb-fg', '255 255 255'),
+    red: read('--rgb-red', '201 21 30'),
+  };
+}
 
 /**
  * 极客风粒子网络背景。轻量自实现，无第三方依赖。
  * 在 canvas 上绘制随机移动的节点，距离足够近时用细线相连，
- * 主色调以白与交大红交错点缀。
+ * 主色调以前景色与交大红交错点缀。
  */
 export default function HeroCanvas() {
   const ref = useRef<HTMLCanvasElement | null>(null);
@@ -18,6 +33,7 @@ export default function HeroCanvas() {
     let width = 0;
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let palette = readPalette();
 
     type P = { x: number; y: number; vx: number; vy: number; r: number; red: boolean };
     let points: P[] = [];
@@ -83,8 +99,8 @@ export default function HeroCanvas() {
             const alpha = (1 - d / linkDist) * 0.35;
             const isAccent = a.red || b.red;
             ctx.strokeStyle = isAccent
-              ? `rgba(201, 21, 30, ${alpha})`
-              : `rgba(255, 255, 255, ${alpha * 0.7})`;
+              ? `rgb(${palette.red} / ${alpha})`
+              : `rgb(${palette.ink} / ${alpha * 0.7})`;
             ctx.lineWidth = isAccent ? 0.9 : 0.6;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
@@ -102,7 +118,7 @@ export default function HeroCanvas() {
           const d = Math.sqrt(dx * dx + dy * dy);
           if (d < 180) {
             const alpha = (1 - d / 180) * 0.7;
-            ctx.strokeStyle = `rgba(201, 21, 30, ${alpha})`;
+            ctx.strokeStyle = `rgb(${palette.red} / ${alpha})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -117,19 +133,24 @@ export default function HeroCanvas() {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
         ctx.fillStyle = p.red
-          ? 'rgba(201, 21, 30, 0.95)'
-          : 'rgba(255, 255, 255, 0.85)';
+          ? `rgb(${palette.red} / 0.95)`
+          : `rgb(${palette.ink} / 0.85)`;
         ctx.fill();
         if (p.red) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r * 3.2, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(201, 21, 30, 0.18)';
+          ctx.fillStyle = `rgb(${palette.red} / 0.18)`;
           ctx.fill();
         }
       }
 
       raf = requestAnimationFrame(draw);
     };
+
+    // 切换主题时重新取色，下一帧就按新颜色画
+    const unsubscribe = subscribeTheme(() => {
+      palette = readPalette();
+    });
 
     resize();
     draw();
@@ -139,6 +160,7 @@ export default function HeroCanvas() {
 
     return () => {
       cancelAnimationFrame(raf);
+      unsubscribe();
       window.removeEventListener('resize', resize);
       canvas.removeEventListener('mousemove', onMove);
       canvas.removeEventListener('mouseleave', onLeave);

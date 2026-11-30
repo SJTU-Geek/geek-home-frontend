@@ -12,7 +12,7 @@
 }
 
 .nav--scrolled {
-  background: rgba(20, 23, 21, 0.72);
+  background: var(--color-glass);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   border-bottom: 1px solid var(--color-line-soft);
@@ -31,22 +31,33 @@
   height: 100%;
 }
 
-.nav__brand img {
+/* Logo 的文字部分是 currentColor，跟主题走 */
+.nav__brand .brand {
   height: 34px;
   width: auto;
-  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
+  color: var(--color-fg);
+  filter: var(--glow-brand);
   transition: filter 0.3s ease, transform 0.3s ease;
 }
 
-.nav__brand:hover img {
-  filter: drop-shadow(0 0 12px rgba(201, 21, 30, 0.6));
+.nav__brand:hover .brand {
+  filter: var(--glow-brand-hover);
   transform: translateY(-1px);
 }
 
+/* 菜单贴着右侧的动作区：主题切换 + 移动端汉堡 */
 .nav__menu {
   display: flex;
   align-items: center;
   gap: 8px;
+  margin-left: auto;
+}
+
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 12px;
 }
 
 .nav__link {
@@ -78,20 +89,20 @@
 }
 
 .nav__link:hover {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-line);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--color-hover);
 }
 
 .nav__link.is-active {
-  color: var(--color-white);
+  color: var(--color-fg);
   border-color: var(--color-red);
-  background: rgba(201, 21, 30, 0.08);
+  background: var(--color-red-soft);
   box-shadow: var(--shadow-glow-red);
 }
 
 .nav__link.is-active .nav__link-idx {
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 
 /* 移动端切换 */
@@ -112,7 +123,7 @@
   display: block;
   width: 22px;
   height: 2px;
-  background: var(--color-white);
+  background: var(--color-fg);
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
@@ -138,7 +149,7 @@
     right: 0;
     flex-direction: column;
     align-items: stretch;
-    background: rgba(20, 23, 21, 0.96);
+    background: var(--color-glass-strong);
     border-bottom: 1px solid var(--color-line);
     padding: 16px;
     gap: 6px;

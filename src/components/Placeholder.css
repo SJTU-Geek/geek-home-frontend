@@ -9,8 +9,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    linear-gradient(var(--color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse at 30% 30%, #000 0%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse at 30% 30%, #000 0%, transparent 70%);
@@ -39,7 +39,7 @@
 
 .placeholder__terminal {
   max-width: 720px;
-  background: #0d100e;
+  background: var(--color-bg-deep);
   border: 1px solid var(--color-line);
   box-shadow: var(--shadow-card);
   font-family: var(--font-mono);
@@ -51,7 +51,7 @@
   gap: 8px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--color-line);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--color-inset);
 }
 
 .placeholder__terminal-head span {

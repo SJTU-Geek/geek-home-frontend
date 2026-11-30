@@ -1,23 +1,90 @@
 /* ===================================================================
    思源极客协会 — 全局样式 / 设计 tokens
    主色：极客黑 #1D211C · 交大红 #C9151E · 普通白 #FFFFFF
+
+   主题机制：:root 里是深色（默认值），<html data-theme="light"> 覆盖为浅色。
+   页面样式只引用这里的语义 token，不要直接写颜色 —— 写死的颜色在另一个
+   主题下会出错。需要按主题变的"页面级"值（如 hero 的叠层）放在各自的 CSS 里，
+   用 `:root[data-theme='light'] .页面根类 { --xxx: … }` 覆盖。
    =================================================================== */
 
 :root {
+  /* ---- 表面 ---- */
   --color-bg: #1d211c;
-  --color-bg-deep: #14171410;
+  /* 比页面底色更深一层的"凹陷"面：代码块、终端、页脚末端 */
+  --color-bg-deep: #0d100e;
+  /* 卡片面 */
   --color-bg-soft: #232825;
+  /* 卡片 / 控件悬停时的面 */
+  --color-bg-hover: #262c28;
   --color-line: #2c3330;
   --color-line-soft: #2c333055;
+  --color-line-strong: #3a423d;
 
+  /* ---- 品牌红（两个主题通用） ---- */
   --color-red: #c9151e;
   --color-red-dim: #c9151eb3;
   --color-red-soft: #c9151e22;
+  --color-red-deep: #5a0a10;
+  --rgb-red: 201 21 30;
 
+  /* ---- 文字 ---- */
+  /* 字面白：红底上的文字、二维码的底。不随主题变化 */
   --color-white: #ffffff;
+  /* 强前景：标题、强调文字、"反色"的边框。深色下是白，浅色下是近黑 */
+  --color-fg: #ffffff;
   --color-text: #ffffff;
   --color-text-dim: #c9cfca;
   --color-text-mute: #8a918d;
+  /* 前景色的 RGB 分量，给 canvas / 不方便走 color-mix 的地方按透明度稀释用 */
+  --rgb-fg: 255 255 255;
+
+  /* ---- 状态色：teal 成功/GET · amber 进行中/PUT · blue 开发/POST
+                violet PATCH · coral DELETE · rose 点缀 ---- */
+  --color-teal: #43d9c1;
+  --color-amber: #ffc043;
+  --color-blue: #7aa6ff;
+  --color-violet: #b48cff;
+  --color-coral: #ff5c5c;
+  --color-rose: #c8324a;
+
+  /* ---- 半透明层：都是把"墨水"（前景色）按比例稀释 ---- */
+  /* 装饰性网格线、极淡的虚线分隔 */
+  --color-grid: rgba(255, 255, 255, 0.04);
+  /* 交互控件的悬停 / 激活底 */
+  --color-hover: rgba(255, 255, 255, 0.04);
+  --color-hover-strong: rgba(255, 255, 255, 0.08);
+  /* 静态的轻微填充（面板头、mute 徽章、斜纹） */
+  --color-inset: rgba(255, 255, 255, 0.02);
+  /* 大号水印数字 / 字母 */
+  --color-watermark: rgba(255, 255, 255, 0.07);
+  --color-watermark-strong: rgba(255, 255, 255, 0.15);
+  /* 毛玻璃：吸顶导航 / 工具栏、浮窗 */
+  --color-glass: rgba(20, 23, 21, 0.72);
+  --color-glass-strong: rgba(20, 23, 21, 0.96);
+  /* 悬浮在背景上的小胶囊（hero 标签、返回按钮、tag） */
+  --color-pill: rgba(0, 0, 0, 0.35);
+  /* 压在图片上、保证文字可读的深色遮罩。与主题无关 */
+  --color-scrim: rgba(20, 23, 21, 0.78);
+  /* 弹窗背后的全屏遮罩 */
+  --color-backdrop: rgba(0, 0, 0, 0.6);
+
+  /* ---- 混合模式：hero 的点阵 Logo 这类单色装饰图，深底上用 screen（提亮），
+          浅底上反相成深色后用 multiply 融进纸白底 ---- */
+  --blend-deco: screen;
+  --blend-glitch: screen;
+
+  --shadow-glow-red: 0 0 24px rgba(201, 21, 30, 0.45);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
+  /* 卡片悬停 / 展开时的抬升阴影 */
+  --shadow-lift: 0 14px 36px rgba(0, 0, 0, 0.5);
+  /* 浮层（截图预览、下拉列表）的投影 */
+  --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.6);
+  /* 骨架屏扫过时的高光色 */
+  --skeleton-hi: #343c37;
+  /* 品牌 Logo 的柔光：静态时一点同色光晕，悬停时换成红光 */
+  --glow-brand: drop-shadow(0 0 6px rgba(255, 255, 255, 0.08));
+  --glow-brand-hover: drop-shadow(0 0 12px rgba(201, 21, 30, 0.6));
 
   /* mono 栈：拉丁字符走 JetBrains Mono / Consolas（保留 mono 视觉），
      中文字符按 CSS per-glyph 回退穿过这些不含 CJK 字形的拉丁 mono 字体，
@@ -32,10 +99,63 @@
   --nav-h: 72px;
   --container: 1240px;
 
-  --shadow-glow-red: 0 0 24px rgba(201, 21, 30, 0.45);
-  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.45);
-
   color-scheme: dark;
+}
+
+/* ===================================================================
+   浅色主题：保留同一套极客骨架（mono、1px 硬边框、直角、交大红），
+   换成"纸白"底 + 近黑文字。品牌红两边一致，其余只动表面 / 文字 /
+   半透明层 / 阴影；状态色在浅底上压深一档才够对比度
+   =================================================================== */
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --color-bg: #f6f7f5;
+  --color-bg-deep: #e9ece9;
+  --color-bg-soft: #ffffff;
+  --color-bg-hover: #f1f3f0;
+  --color-line: #dde1dd;
+  --color-line-soft: #dde1dd99;
+  --color-line-strong: #c3c9c4;
+
+  --color-red-soft: #c9151e1a;
+  --color-red-deep: #a3111a;
+
+  --color-fg: #141714;
+  --color-text: #1f231f;
+  --color-text-dim: #49504b;
+  --color-text-mute: #667069;
+  --rgb-fg: 20 23 21;
+
+  --color-teal: #0b8572;
+  --color-amber: #9a7000;
+  --color-blue: #3b6fe0;
+  --color-violet: #7a4fd6;
+  --color-coral: #d63a3a;
+  --color-rose: #c8324a;
+
+  --color-grid: rgba(29, 33, 28, 0.07);
+  --color-hover: rgba(29, 33, 28, 0.05);
+  --color-hover-strong: rgba(29, 33, 28, 0.07);
+  --color-inset: rgba(29, 33, 28, 0.03);
+  --color-watermark: rgba(29, 33, 28, 0.08);
+  --color-watermark-strong: rgba(29, 33, 28, 0.16);
+  --color-glass: rgba(255, 255, 255, 0.72);
+  --color-glass-strong: rgba(255, 255, 255, 0.96);
+  --color-pill: rgba(255, 255, 255, 0.66);
+  --color-backdrop: rgba(20, 23, 21, 0.4);
+
+  --blend-deco: multiply;
+  --blend-glitch: multiply;
+
+  --shadow-glow-red: 0 0 24px rgba(201, 21, 30, 0.22);
+  --shadow-card: 0 8px 32px rgba(20, 23, 21, 0.1);
+  --shadow-lift: 0 14px 36px rgba(20, 23, 21, 0.12);
+  --shadow-pop: 0 18px 48px rgba(20, 23, 21, 0.16);
+  --skeleton-hi: #e2e6e3;
+  --glow-brand: drop-shadow(0 0 6px rgba(20, 23, 21, 0.08));
+  --glow-brand-hover: drop-shadow(0 0 12px rgba(201, 21, 30, 0.35));
 }
 
 *,
@@ -103,7 +223,7 @@ svg {
   background: var(--color-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--color-red) 0%, #5a0a10 100%);
+  background: linear-gradient(180deg, var(--color-red) 0%, var(--color-red-deep) 100%);
   border-radius: 8px;
   border: 2px solid var(--color-bg);
 }
@@ -223,6 +343,23 @@ svg {
   transform: translateY(0);
 }
 
+/* ------- 主题切换过渡 -------
+   只在切换的那一下由 theme.ts 临时挂到 <html> 上，几百毫秒后摘掉。
+   常驻会拖慢所有悬停 / 动画的响应，所以不放进默认样式 */
+@media (prefers-reduced-motion: no-preference) {
+  .theme-switching,
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      fill 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+}
+
 /* ------- 文字 glitch ------- */
 @keyframes glitchA {
   0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
@@ -241,7 +378,7 @@ svg {
 .glitch {
   position: relative;
   display: inline-block;
-  color: var(--color-white);
+  color: var(--color-fg);
 }
 .glitch::before,
 .glitch::after {
@@ -254,11 +391,11 @@ svg {
   color: var(--color-red);
   animation: glitchA 3.6s infinite steps(1);
   text-shadow: 1px 0 0 var(--color-red);
-  mix-blend-mode: screen;
+  mix-blend-mode: var(--blend-glitch);
 }
 .glitch::after {
-  color: #43d9c1;
+  color: var(--color-teal);
   animation: glitchB 4.2s infinite steps(1);
-  text-shadow: -1px 0 0 #43d9c1;
-  mix-blend-mode: screen;
+  text-shadow: -1px 0 0 var(--color-teal);
+  mix-blend-mode: var(--blend-glitch);
 }
