@@ -224,6 +224,8 @@
 .btn--primary {
   background: var(--color-red);
   border-color: var(--color-red);
+  /* 红底固定配白字，不跟随主题的前景色（浅色下 --color-fg 是近黑） */
+  color: var(--color-white);
 }
 
 .btn--primary:hover {

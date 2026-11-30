@@ -858,12 +858,14 @@
   background: var(--color-red-soft);
   border: 1px solid var(--color-red);
   color: var(--color-fg);
-  transition: background 0.2s ease, transform 0.2s ease,
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease,
     box-shadow 0.2s ease;
 }
 
 .nav-cta:hover {
   background: var(--color-red);
+  /* 红底固定配白字。全局的 a:hover 会把链接文字染成红色，叠在红底上就看不见了 */
+  color: var(--color-white);
   transform: translateY(-2px);
   box-shadow: var(--shadow-glow-red);
 }

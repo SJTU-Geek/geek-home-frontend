@@ -128,12 +128,14 @@
   --color-text-mute: #667069;
   --rgb-fg: 20 23 21;
 
-  --color-teal: #0b8572;
-  --color-amber: #9a7000;
-  --color-blue: #3b6fe0;
-  --color-violet: #7a4fd6;
-  --color-coral: #d63a3a;
-  --color-rose: #c8324a;
+  /* 按"文字直接压在这些底上"校准过：白底、页面底、自身 10% 的浅色 chip、
+     以及叠在红色高亮行上的复合底色，对比度都不低于 AA 的 4.5（白底约 6.1） */
+  --color-teal: #096e5f;
+  --color-amber: #7e5c00;
+  --color-blue: #325dbc;
+  --color-violet: #6f48c3;
+  --color-coral: #b23030;
+  --color-rose: #b42d43;
 
   --color-grid: rgba(29, 33, 28, 0.07);
   --color-hover: rgba(29, 33, 28, 0.05);
