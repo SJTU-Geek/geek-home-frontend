@@ -6,6 +6,7 @@
   "description": "上海交通大学学生信息技术协会（思源极客协会）官方网站",
   "scripts": {
     "articles": "tsx scripts/build-articles.ts",
+    "audit:contrast": "node scripts/audit-contrast.mjs",
     "predev": "pnpm articles",
     "dev": "vite",
     "prebuild": "pnpm articles",
@@ -26,6 +27,7 @@
     "@vitejs/plugin-react": "^4.3.3",
     "gray-matter": "^4.0.3",
     "marked": "^18.0.3",
+    "playwright": "^1.65.1",
     "sharp": "^0.34.5",
     "tsx": "^4.22.2",
     "typescript": "^5.6.3",
