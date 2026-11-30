@@ -11,17 +11,12 @@
     <title>思源极客协会 · SJTU SITA</title>
     <script>
       // 首次绘制前定好主题，避免先闪一帧错误的主题。
-      // 规则与 src/theme.ts 保持一致：localStorage 里的手动选择 > 系统偏好
+      // 规则与 src/theme.ts 保持一致：默认深色，localStorage 里的手动选择优先
       (function () {
         var theme = 'dark';
         try {
           var saved = localStorage.getItem('geek-theme');
-          theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: light)').matches
-                ? 'light'
-                : 'dark';
+          if (saved === 'light' || saved === 'dark') theme = saved;
         } catch (e) {}
         document.documentElement.setAttribute('data-theme', theme);
         var meta = document.querySelector('meta[name="theme-color"]');
