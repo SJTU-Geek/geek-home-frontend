@@ -6,6 +6,7 @@ const LOCATION_SECTIONS: { location: ApiParamLocation; label: string }[] = [
   { location: 'query', label: '查询参数 · Query' },
   { location: 'header', label: '请求头 · Header' },
   { location: 'body', label: '请求体 · Body (application/json)' },
+  { location: 'file', label: '文件上传 · multipart/form-data' },
 ];
 
 /** 请求参数文档表（只读，展示用；可交互的调试表单在 TryPanel 里） */

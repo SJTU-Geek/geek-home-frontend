@@ -28,10 +28,13 @@ interface TryPanelProps {
 /** 右侧在线调试浮窗：填写参数 → 发送 → 查看结果；需登录接口内嵌登录引导 */
 export default function TryPanel({ endpoint, values, authPhase, onClose, onChange }: TryPanelProps) {
   const [tryState, setTryState] = useState<TryState>({ kind: 'idle' });
+  // file 参数的文件本体（values 里只保存文件名用于展示与代码示例）
+  const [files, setFiles] = useState<Record<string, File>>({});
 
   // 切换端点后重置上一次的结果
   useEffect(() => {
     setTryState({ kind: 'idle' });
+    setFiles({});
   }, [endpoint.slug]);
 
   const send = async () => {
@@ -47,7 +50,7 @@ export default function TryPanel({ endpoint, values, authPhase, onClose, onChang
     }
     setTryState({ kind: 'sending' });
     const req = buildRequest(endpoint, values);
-    const result = await sendTryRequest(req);
+    const result = await sendTryRequest(req, files);
     setTryState({ kind: 'done', result });
   };
 
@@ -93,7 +96,12 @@ export default function TryPanel({ endpoint, values, authPhase, onClose, onChang
         </div>
       )}
 
-      <ParamForm params={endpoint.params} values={values} onChange={onChange} />
+      <ParamForm
+        params={endpoint.params}
+        values={values}
+        onChange={onChange}
+        onFileChange={(name, file) => setFiles((prev) => ({ ...prev, [name]: file }))}
+      />
 
       {tryState.kind === 'invalid' && (
         <div className="api-try__errors" role="alert">

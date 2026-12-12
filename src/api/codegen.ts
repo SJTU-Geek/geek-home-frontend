@@ -72,6 +72,16 @@ function buildHar(endpoint: ApiEndpoint, values: ParamValues): HarRequest {
     bodySize: -1,
     cookies: [],
   };
+  if (req.multipart.length > 0) {
+    // file 参数：HAR 的 multipart 形态，各语言片段据此生成 -F / files= / FormData 等
+    return {
+      ...base,
+      postData: {
+        mimeType: 'multipart/form-data',
+        params: req.multipart.map((m) => ({ name: m.name, value: m.filename })),
+      },
+    } as unknown as HarRequest;
+  }
   if (req.bodyJson !== null) {
     return {
       ...base,
@@ -82,14 +92,33 @@ function buildHar(endpoint: ApiEndpoint, values: ParamValues): HarRequest {
   return base as unknown as HarRequest;
 }
 
+const MULTIPART_BOUNDARY = '----GeekFormBoundary';
+
 /** 手写 Raw HTTP 报文（库自带的 http/http1.1 会丢 HTTP/ 前缀并改写头部大小写） */
 function rawHttp(har: HarRequest): string {
   const url = new URL(har.url);
   const pathWithQuery = url.pathname + url.search;
   const lines = [`${har.method} ${pathWithQuery} HTTP/1.1`, `Host: ${url.host}`];
+  const postData = (har as { postData?: { text?: string; params?: { name: string; value: string }[] } })
+    .postData;
+  if (postData?.params) {
+    // multipart：生成带边界的原始报文，文件内容以占位符表示
+    lines.push('Content-Type: multipart/form-data; boundary=' + MULTIPART_BOUNDARY);
+    for (const p of postData.params) {
+      lines.push(
+        '',
+        `--${MULTIPART_BOUNDARY}`,
+        `Content-Disposition: form-data; name="${p.name}"; filename="${p.value}"`,
+        'Content-Type: application/octet-stream',
+        '',
+        '<文件内容>',
+      );
+    }
+    lines.push('', `--${MULTIPART_BOUNDARY}--`);
+    return lines.join('\n');
+  }
   for (const h of har.headers) lines.push(`${h.name}: ${h.value}`);
-  const postData = (har as { postData?: { mimeType: string; text: string } }).postData;
-  if (postData) {
+  if (postData?.text) {
     lines.push('Content-Length: ' + new TextEncoder().encode(postData.text).length);
     lines.push('', postData.text);
   }

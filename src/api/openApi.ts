@@ -9,10 +9,10 @@ import { logoutUrl, sjtuLoginUrl } from './wikiContrib';
 export type ApiAuth = 'none' | 'session' | 'api_key';
 
 /** 请求参数位置 */
-export type ApiParamLocation = 'query' | 'path' | 'header' | 'body';
+export type ApiParamLocation = 'query' | 'path' | 'header' | 'body' | 'file';
 
 /** 参数类型 */
-export type ApiParamType = 'string' | 'integer' | 'number' | 'boolean' | 'enum' | 'array';
+export type ApiParamType = 'string' | 'integer' | 'number' | 'boolean' | 'enum' | 'array' | 'file';
 
 /** 请求参数描述（对应后端 ApiEndpoint.params 列表项） */
 export interface ApiParam {
@@ -179,6 +179,8 @@ export interface BuiltRequest {
   headers: { name: string; value: string }[];
   /** body 参数组成的对象；无 body 参数时为 null */
   bodyJson: Record<string, unknown> | null;
+  /** file 参数组成的 multipart 字段；文件本体在发送时由调用方通过 files 提供 */
+  multipart: { name: string; filename: string }[];
 }
 
 /** 读 Django csrftoken cookie（GET /api/openapi/endpoints/ 时后端已 set） */
@@ -190,12 +192,13 @@ export function readCsrfToken(): string {
 
 const UNSAFE_METHODS = new Set(['POST', 'PUT', 'PATCH', 'DELETE']);
 
-/** 把表单值按 endpoint 定义组装成实际请求 */
+/** 把表单值按 endpoint 定义组装成实际请求。files 是调试面板里选择的文件本体（仅发送时需要）。 */
 export function buildRequest(endpoint: ApiEndpoint, values: ParamValues): BuiltRequest {
   let url = endpoint.path;
   const query = new URLSearchParams();
   const headers: { name: string; value: string }[] = [{ name: 'Accept', value: 'application/json' }];
   const body: Record<string, unknown> = {};
+  const multipart: { name: string; filename: string }[] = [];
 
   for (const p of endpoint.params) {
     const raw = values[paramKey(p)] ?? '';
@@ -215,6 +218,9 @@ export function buildRequest(endpoint: ApiEndpoint, values: ParamValues): BuiltR
         else if (p.type === 'boolean') body[p.name] = raw === 'true';
         else body[p.name] = raw;
         break;
+      case 'file':
+        multipart.push({ name: p.name, filename: raw || p.example || p.name });
+        break;
     }
   }
 
@@ -229,8 +235,9 @@ export function buildRequest(endpoint: ApiEndpoint, values: ParamValues): BuiltR
       headers.push({ name: 'Content-Type', value: 'application/json' });
     }
   }
+  // multipart 的 Content-Type 由浏览器自动带上 boundary，不手动设置
 
-  return { url, method: endpoint.method, headers, bodyJson };
+  return { url, method: endpoint.method, headers, bodyJson, multipart };
 }
 
 /** 实际发送在线调试请求，返回统一结构 */
@@ -242,7 +249,10 @@ export interface TryResult {
   ok: boolean;
 }
 
-export async function sendTryRequest(req: BuiltRequest): Promise<TryResult> {
+export async function sendTryRequest(
+  req: BuiltRequest,
+  files: Record<string, File> = {},
+): Promise<TryResult> {
   const started = performance.now();
   try {
     const init: RequestInit = {
@@ -250,7 +260,18 @@ export async function sendTryRequest(req: BuiltRequest): Promise<TryResult> {
       credentials: 'include',
       headers: req.headers.map((h) => [h.name, h.value] as [string, string]),
     };
-    if (req.bodyJson !== null) init.body = JSON.stringify(req.bodyJson);
+    if (req.multipart.length > 0) {
+      const form = new FormData();
+      for (const field of req.multipart) {
+        const file = files[field.name];
+        if (file) form.append(field.name, file, file.name || field.filename);
+        else form.append(field.name, field.filename);
+      }
+      // 不手动设置 Content-Type，让浏览器自动生成带 boundary 的值
+      init.body = form;
+    } else if (req.bodyJson !== null) {
+      init.body = JSON.stringify(req.bodyJson);
+    }
     const resp = await fetch(req.url, init);
     const text = await resp.text();
     return {
