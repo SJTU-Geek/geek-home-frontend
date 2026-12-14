@@ -224,59 +224,62 @@ export default function OpenApi() {
 
           {!error && groups !== null && endpoints.length > 0 && active && (
             <div className={`open-api__layout ${sideCollapsed ? 'open-api__layout--collapsed' : ''}`}>
-              {sideCollapsed && (
-                <button
-                  type="button"
-                  className="open-api__side-reopen"
-                  onClick={toggleSide}
-                  aria-label="展开 API 列表"
-                >
-                  ☰ API 列表
-                </button>
-              )}
-
               {/* —— 侧边栏 —— */}
               <aside className="open-api__side">
-                <div className="api-side corner">
-                  <div className="api-side__head">
-                    <span className="api-card__label">// endpoints</span>
-                    <button
-                      type="button"
-                      className="api-side__toggle"
-                      onClick={toggleSide}
-                      aria-label="收起 API 列表"
-                    >
-                      « 收起
-                    </button>
-                  </div>
+                {sideCollapsed ? (
+                  /* 收起后变成贴边的书脊窄条：不遮挡内容，点击恢复 */
+                  <button
+                    type="button"
+                    className="api-side-spine corner"
+                    onClick={toggleSide}
+                    aria-label="展开 API 列表"
+                  >
+                    <span className="api-side-spine__icon" aria-hidden>☰</span>
+                    <span className="api-side-spine__text">API 列表</span>
+                    <span className="api-side-spine__icon" aria-hidden>»</span>
+                  </button>
+                ) : (
+                  <div className="api-side corner">
+                    <div className="api-side__head">
+                      <span className="api-card__label">// endpoints</span>
+                      <button
+                        type="button"
+                        className="api-side__toggle"
+                        onClick={toggleSide}
+                        aria-label="收起 API 列表"
+                      >
+                        « 收起
+                      </button>
+                    </div>
 
-                  {groups!.map((g) => {
-                    const folded = Boolean(foldedGroups[g.slug]);
-                    return (
-                      <div key={g.slug} className="api-side__group">
-                        <button
-                          type="button"
-                          className="api-side__group-title"
-                          onClick={() =>
-                            setFoldedGroups((prev) => ({ ...prev, [g.slug]: !folded }))
-                          }
-                          aria-expanded={!folded}
-                        >
-                          <span className={`api-side__group-arrow ${folded ? 'api-side__group-arrow--folded' : ''}`}>
-                            ▼
-                          </span>
-                          {g.name}
-                        </button>
-                        {g.description && !folded && (
-                          <p className="api-side__group-desc">{g.description}</p>
-                        )}
-                        {!folded && (
-                          <ul className="api-side__list">
-                            {g.endpoints.map((ep) => (
-                              <li key={ep.slug}>
-                                <EndpointItem
-                                  endpoint={ep}
-                                  active={ep.slug === active.slug}
+                    <div className="api-side__scroll">
+                      {groups!.map((g) => {
+                        const folded = Boolean(foldedGroups[g.slug]);
+                        return (
+                          <div key={g.slug} className="api-side__group">
+                            <button
+                              type="button"
+                              className="api-side__group-title"
+                              onClick={() =>
+                                setFoldedGroups((prev) => ({ ...prev, [g.slug]: !folded }))
+                              }
+                              aria-expanded={!folded}
+                            >
+                              <span className={`api-side__group-arrow ${folded ? 'api-side__group-arrow--folded' : ''}`}>
+                                ▼
+                              </span>
+                              {g.name}
+                            </button>
+                            {g.description && !folded && (
+                              <p className="api-side__group-desc">{g.description}</p>
+                            )}
+                            {!folded && (
+                              <ul className="api-side__list">
+                                {g.endpoints.map((ep) => (
+                                  <li key={ep.slug}>
+                                    <EndpointItem
+                                      endpoint={ep}
+                                      active={ep.slug === active.slug}
                                   onClick={() => selectEndpoint(ep.slug)}
                                 />
                               </li>
@@ -285,10 +288,12 @@ export default function OpenApi() {
                         )}
                       </div>
                     );
-                  })}
+                      })}
+                    </div>
 
-                  <AuthStatus authPhase={authPhase} me={me} slug={active.slug} />
-                </div>
+                    <AuthStatus authPhase={authPhase} me={me} slug={active.slug} />
+                  </div>
+                )}
               </aside>
 
               {/* —— 文档正文（纯展示） —— */}
